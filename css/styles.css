@@ -1,7 +1,6 @@
 /* ========================================
-   ОСНОВА
+   ПЕРЕМЕННЫЕ И БАЗОВЫЕ СТИЛИ
 ======================================== */
-
 :root {
     --paper: #f4f2ee;
     --white: #fbfaf7;
@@ -9,7 +8,6 @@
     --muted: #85817d;
     --red: #7b414c;
     --blue: #344b76;
-    --gold: #c8ae6a;
     --border: #dedbd5;
     --mono: "DM Mono", monospace;
     --sans: "Manrope", Arial, sans-serif;
@@ -50,14 +48,12 @@ img {
 
 ::selection {
     background: var(--red);
-    color: white;
+    color: var(--white);
 }
-
 
 /* ========================================
    ШАПКА
 ======================================== */
-
 .topbar {
     min-height: 70px;
     padding: 0 5vw;
@@ -70,12 +66,39 @@ img {
     color: var(--muted);
 }
 
-.brand {
-    font: 800 22px var(--sans);
+.brand, 
+.footer-brand {
+    display: block;
+    width: 32px;
+    height: 32px;
+    transition: transform .3s ease, opacity .3s;
 }
 
-.brand span {
-    color: var(--red);
+.footer-brand {
+    width: 24px;
+    height: 24px;
+}
+
+.brand img, 
+.footer-brand img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.footer-brand img {
+    filter: grayscale(100%);
+    opacity: 0.7;
+    transition: all .3s;
+}
+
+.brand:hover {
+    transform: scale(1.05);
+}
+
+.footer-brand:hover img {
+    filter: grayscale(0%);
+    opacity: 1;
 }
 
 .top-link {
@@ -83,16 +106,14 @@ img {
     transition: color .3s;
 }
 
-.top-link:hover,
+.top-link:hover, 
 .footer a:hover {
     color: var(--red);
 }
 
-
 /* ========================================
-   ГЛАВНЫЙ ЭКРАН
+   ГЛАВНЫЙ ЭКРАН (HERO)
 ======================================== */
-
 .hero {
     min-height: 680px;
     padding-top: 46px;
@@ -186,11 +207,20 @@ img {
     color: var(--red);
 }
 
+.hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 60px;
+    padding: 17px 0;
+    border-top: 1px solid var(--border);
+    color: #8c8781;
+    font: 9px var(--mono);
+}
 
 /* ========================================
    СОЦИАЛЬНЫЕ СЕТИ
 ======================================== */
-
 .socials {
     margin-top: 32px;
 }
@@ -232,22 +262,9 @@ img {
     transform: translateY(-2px);
 }
 
-.hero-bottom {
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    margin-top: 60px;
-    padding: 17px 0;
-    border-top: 1px solid var(--border);
-    color: #8c8781;
-    font: 9px var(--mono);
-}
-
-
 /* ========================================
-   ПАСПОРТ
+   ПАСПОРТ И ДОКУМЕНТЫ (ОБЩИЕ СТИЛИ)
 ======================================== */
-
 .passport-wrapper {
     width: 100%;
     max-width: 720px;
@@ -255,20 +272,40 @@ img {
     perspective: 1000px;
 }
 
-.passport-cover {
+.passport-cover,
+.student-cover {
     position: relative;
     isolation: isolate;
+    background: linear-gradient(135deg, #f5eee2, #e9dfcf);
+    overflow: hidden;
+}
+
+.passport-cover::before,
+.student-cover::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    border: 1px solid #b8a68e;
+    pointer-events: none;
+}
+
+.doc-spine {
+    position: absolute;
+    z-index: 1;
+    inset: 0 auto 0 0;
+    background: linear-gradient(to right, #0002, transparent);
+    border-right: 1px solid #00000014;
+}
+
+/* Специфика Паспорта */
+.passport-cover {
     display: flex;
     flex-direction: column;
     width: 100%;
     min-height: 440px;
-    overflow: hidden;
-    background: linear-gradient(135deg, #f5eee2, #e9dfcf);
     border: 18px solid #5c3532;
     border-radius: 20px;
-    box-shadow:
-        -15px 25px 40px #0003,
-        inset 5px 0 15px #0000000d;
+    box-shadow: -15px 25px 40px #0003, inset 5px 0 15px #0000000d;
     transform: rotate(-6deg);
     transition: transform .4s cubic-bezier(.175, .885, .32, 1.275);
 }
@@ -277,23 +314,8 @@ img {
     transform: rotate(-2deg) translateY(-8px);
 }
 
-.passport-cover::before {
-    content: "";
-    position: absolute;
-    z-index: 0;
-    inset: 7px;
-    border: 1px solid #b8a68e;
-    pointer-events: none;
-}
-
-.passport-spine {
-    position: absolute;
-    z-index: 1;
-    inset: 0 auto 0 0;
-    width: 25px;
-    background: linear-gradient(to right, #0002, transparent);
-    border-right: 1px solid #00000014;
-}
+.passport-cover::before { inset: 7px; }
+.passport-cover .doc-spine { width: 25px; }
 
 .passport-top {
     position: relative;
@@ -387,10 +409,33 @@ img {
     font-weight: 500;
 }
 
+.passport-mrz,
+.student-mrz {
+    position: absolute;
+    z-index: 3;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+    background: #f8f8f8;
+    border-top: 1px solid #0002;
+    color: #333;
+    font-family: "Courier New", monospace;
+    font-weight: bold;
+    white-space: nowrap;
+}
 
-/* ПЕЧАТИ ПАСПОРТА */
+.passport-mrz {
+    left: 25px;
+    padding: 12px 20px;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
 
-.passport-stamp {
+/* ========================================
+   ПЕЧАТИ (ОБЩИЕ)
+======================================== */
+.passport-stamp,
+.student-stamp {
     position: absolute;
     z-index: 10;
     display: flex;
@@ -406,79 +451,34 @@ img {
     mix-blend-mode: multiply;
 }
 
-.passport-stamp::before {
+.passport-stamp::before,
+.student-stamp::before {
     content: "";
     position: absolute;
-    inset: 6px;
     border: 2px dashed currentColor;
     border-radius: 50%;
 }
 
-.stamp-text {
-    padding: 0 8px;
-    font-size: 9px;
-    letter-spacing: 1px;
-    line-height: 1.2;
-}
+.passport-stamp::before { inset: 6px; }
+.student-stamp::before { inset: 5px; border-width: 1px; }
 
-.stamp-center {
-    margin: 4px 0;
-    font-size: 25px;
-    line-height: 1;
-}
-
-.stamp-bottom {
-    max-width: 90%;
-    font-size: 6px;
-    letter-spacing: .5px;
-}
+.stamp-text { padding: 0 8px; font-size: 9px; letter-spacing: 1px; line-height: 1.2; }
+.stamp-center { margin: 4px 0; font-size: 25px; line-height: 1; }
+.stamp-bottom { max-width: 90%; font-size: 6px; letter-spacing: .5px; }
 
 .passport-stamp.mvd {
-    left: 30px;
-    bottom: 48px;
-    width: 120px;
-    height: 120px;
-    border: 3px solid #28282880;
-    color: #28282880;
-    transform: rotate(12deg);
-    opacity: .9;
+    left: 30px; bottom: 48px; width: 120px; height: 120px;
+    border: 3px solid #28282880; color: #28282880; transform: rotate(12deg); opacity: .9;
 }
 
 .passport-stamp.military {
-    right: 30px;
-    bottom: 48px;
-    width: 130px;
-    height: 130px;
-    border: 4px solid #1e3a8a70;
-    color: #1e3a8a70;
-    transform: rotate(-15deg);
-    opacity: .9;
+    right: 30px; bottom: 48px; width: 130px; height: 130px;
+    border: 4px solid #1e3a8a70; color: #1e3a8a70; transform: rotate(-15deg); opacity: .9;
 }
-
-
-/* МАШИНОЧИТАЕМАЯ ЗОНА */
-
-.passport-mrz {
-    position: absolute;
-    z-index: 3;
-    right: 0;
-    bottom: 0;
-    left: 25px;
-    overflow: hidden;
-    padding: 12px 20px;
-    background: #f8f8f8;
-    border-top: 1px solid #0002;
-    color: #333;
-    font: bold 11px "Courier New", monospace;
-    letter-spacing: 1px;
-    white-space: nowrap;
-}
-
 
 /* ========================================
    ОБЩИЕ СЕКЦИИ
 ======================================== */
-
 .section {
     padding-top: 125px;
 }
@@ -531,11 +531,9 @@ img {
     transform: rotate(9deg);
 }
 
-
 /* ========================================
    ЗАМЕТКА О СЕБЕ
 ======================================== */
-
 .note {
     position: relative;
     max-width: 850px;
@@ -567,9 +565,7 @@ img {
 }
 
 .note-top span,
-.note-bottom span {
-    color: #aaa;
-}
+.note-bottom span { color: #aaa; }
 
 .note-body {
     max-width: 700px;
@@ -609,11 +605,9 @@ img {
     border-top: 1px solid #e8e3db;
 }
 
-
 /* ========================================
-   ОБРАЗОВАНИЕ — СТУДЕНЧЕСКИЕ В СТИЛЕ ПАСПОРТА
+   ОБРАЗОВАНИЕ (СТУДЕНЧЕСКИЕ)
 ======================================== */
-
 .student-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -629,15 +623,8 @@ img {
     transition: transform .35s, box-shadow .35s;
 }
 
-.student.red {
-    background: #75434d;
-    transform: rotate(-2deg);
-}
-
-.student.blue {
-    background: #344b76;
-    transform: rotate(2deg);
-}
+.student.red { background: #75434d; transform: rotate(-2deg); }
+.student.blue { background: #344b76; transform: rotate(2deg); }
 
 .student:hover {
     transform: rotate(0) translateY(-7px);
@@ -645,33 +632,14 @@ img {
 }
 
 .student-cover {
-    position: relative;
-    isolation: isolate;
-    min-height: 390px;
-    overflow: hidden;
-    padding: 18px 20px 48px 34px;
-    background: linear-gradient(135deg, #f5eee2, #e9dfcf);
+    min-height: 340px;
+    padding: 18px 20px 60px 34px;
     border-radius: 7px;
     color: var(--ink);
 }
 
-.student-cover::before {
-    content: "";
-    position: absolute;
-    z-index: 0;
-    inset: 7px;
-    border: 1px solid #b8a68e;
-    pointer-events: none;
-}
-
-.student-spine {
-    position: absolute;
-    z-index: 1;
-    inset: 0 auto 0 0;
-    width: 22px;
-    background: linear-gradient(to right, #0002, transparent);
-    border-right: 1px solid #00000014;
-}
+.student-cover::before { inset: 7px; }
+.student-cover .doc-spine { width: 22px; }
 
 .student-top {
     position: relative;
@@ -699,42 +667,17 @@ img {
     letter-spacing: .12em;
 }
 
-.student-symbol {
-    color: #9b8050;
-    font-size: 27px;
-    line-height: 1.1;
-}
+.student-symbol { color: #9b8050; font-size: 27px; line-height: 1.1; }
 
 .student-inner {
     position: relative;
     z-index: 2;
     display: flex;
     align-items: flex-start;
-    gap: 15px;
     min-width: 0;
 }
 
-.student-photo {
-    flex: 0 0 95px;
-    width: 95px;
-    height: 128px;
-    overflow: hidden;
-    background: #c9c1b5;
-    border: 1px solid #0003;
-    border-radius: 3px;
-    box-shadow: 2px 2px 7px #0002;
-}
-
-.student-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.student-details {
-    flex: 1;
-    min-width: 0;
-}
+.student-details { flex: 1; min-width: 0; }
 
 .student-details > small {
     display: block;
@@ -747,7 +690,7 @@ img {
 .student-details h3 {
     margin-bottom: 12px;
     color: #25211e;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 800;
     line-height: 1.35;
 }
@@ -768,64 +711,19 @@ img {
 
 .student-info-row b {
     color: #292522;
-    font-size: 10px;
+    font-size: 11px;
     line-height: 1.35;
 }
 
-
-/* ПЕЧАТИ НА СТУДЕНЧЕСКИХ */
-
 .student-stamp {
-    position: absolute;
-    z-index: 10;
-    right: 25px;
-    bottom: 48px;
-    display: flex;
-    width: 100px;
-    height: 100px;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    border: 3px solid currentColor;
-    border-radius: 50%;
-    font-family: "Courier New", monospace;
-    font-weight: bold;
-    text-align: center;
-    transform: rotate(-13deg);
-    opacity: .68;
-    mix-blend-mode: multiply;
-    pointer-events: none;
+    right: 25px; bottom: 48px; width: 100px; height: 100px;
+    border: 3px solid currentColor; transform: rotate(-13deg); opacity: .68;
 }
-
-.student-stamp::before {
-    content: "";
-    position: absolute;
-    inset: 5px;
-    border: 1px dashed currentColor;
-    border-radius: 50%;
-}
-
-.student-stamp span {
-    font-size: 9px;
-}
-
-.student-stamp b {
-    margin: 3px 0;
-    font-size: 22px;
-}
-
-.student-stamp small {
-    max-width: 80%;
-    font-size: 5px;
-}
-
-.spo-stamp {
-    color: #254a82;
-}
-
-.vuz-stamp {
-    color: #842d35;
-}
+.student-stamp span { font-size: 9px; }
+.student-stamp b { margin: 3px 0; font-size: 22px; }
+.student-stamp small { max-width: 80%; font-size: 5px; }
+.spo-stamp { color: #254a82; }
+.vuz-stamp { color: #842d35; }
 
 .student-code {
     position: absolute;
@@ -838,66 +736,109 @@ img {
 }
 
 .student-mrz {
-    position: absolute;
-    z-index: 2;
-    right: 0;
-    bottom: 0;
     left: 22px;
-    overflow: hidden;
     padding: 7px 12px;
-    background: #f8f8f8;
-    border-top: 1px solid #0002;
-    color: #333;
-    font: bold 8px "Courier New", monospace;
+    font-size: 8px;
     letter-spacing: .8px;
-    white-space: nowrap;
 }
-
 
 /* ========================================
    ЦИТАТА
 ======================================== */
-
 .quote {
     margin-top: 130px;
-    padding: 85px 0;
+    padding: 100px 0;
     background: #e9e5dc;
-}
-
-.quote-inner {
-    position: relative;
 }
 
 .quote-inner > small {
     color: #817c77;
     font: 10px var(--mono);
     letter-spacing: .12em;
+    display: block;
+    margin-bottom: 40px;
 }
 
+.quote-grid {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.quote-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border: 1px solid var(--border);
+    padding: 10px;
+    background: #fff;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+    transform: rotate(-3deg);
+    transition: transform 0.4s ease;
+}
+
+.quote-image:hover { transform: rotate(0deg); }
+
+.quote-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%) contrast(1.1);
+}
+
+.quote-image-caption {
+    position: absolute;
+    bottom: -20px;
+    right: 10px;
+    font: 9px var(--mono);
+    letter-spacing: 0.1em;
+    color: var(--muted);
+}
+
+.quote-content { position: relative; }
+
 .quote-mark {
-    margin-top: 35px;
     color: var(--red);
-    font: 100px/.8 Georgia, serif;
+    font: 120px/.8 Georgia, serif;
+    margin-bottom: -20px;
+    opacity: 0.8;
 }
 
 .quote blockquote {
-    margin-bottom: 28px;
-    font-size: clamp(27px, 4.5vw, 52px);
+    margin-bottom: 40px;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 600;
     line-height: 1.25;
-    letter-spacing: -.05em;
+    letter-spacing: -.04em;
+    color: var(--ink);
+}
+
+.quote-author-wrap {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
 }
 
 .quote-author {
     color: var(--red);
-    font: 10px var(--mono);
+    font: 11px var(--mono);
     letter-spacing: .15em;
+    font-weight: 500;
 }
 
+.quote-signature {
+    font-size: 32px;
+    color: var(--muted);
+    transform: rotate(-5deg);
+    line-height: 1;
+}
 
 /* ========================================
    РАБОТЫ
 ======================================== */
-
 .works-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -930,9 +871,7 @@ img {
     transition: transform .5s;
 }
 
-.work:hover .work-image img {
-    transform: scale(1.04);
-}
+.work:hover .work-image img { transform: scale(1.04); }
 
 .work-image span {
     position: absolute;
@@ -953,22 +892,9 @@ img {
     padding: 20px;
 }
 
-.work-info small {
-    color: #999;
-    font: 9px var(--mono);
-}
-
-.work-info h3 {
-    margin: 7px 0;
-    font-size: 18px;
-}
-
-.work-info p {
-    max-width: 300px;
-    color: #777;
-    font-size: 12px;
-    line-height: 1.6;
-}
+.work-info small { color: #999; font: 9px var(--mono); }
+.work-info h3 { margin: 7px 0; font-size: 18px; }
+.work-info p { max-width: 300px; color: #777; font-size: 12px; line-height: 1.6; }
 
 .work-info > a {
     flex-shrink: 0;
@@ -977,15 +903,11 @@ img {
     transition: transform .3s;
 }
 
-.work-info > a:hover {
-    transform: translate(3px, -3px);
-}
-
+.work-info > a:hover { transform: translate(3px, -3px); }
 
 /* ========================================
    ПОДВАЛ
 ======================================== */
-
 .footer {
     margin-top: 120px;
     padding: 25px 0;
@@ -1002,454 +924,161 @@ img {
     letter-spacing: .08em;
 }
 
-.footer a {
-    transition: color .3s;
+.footer-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
 }
 
-
 /* ========================================
-   ПЛАНШЕТЫ
+   АДАПТИВНОСТЬ (ПЛАНШЕТЫ)
 ======================================== */
-
 @media (max-width: 1100px) {
-
-    .passport-cover {
-        transform: rotate(-3deg);
-    }
-
-    .passport-wrapper:hover .passport-cover {
-        transform: rotate(-1deg) translateY(-5px);
-    }
-
-    .hero-grid {
-        gap: 6%;
-    }
-
-    .photo-container {
-        width: 125px;
-        height: 170px;
-    }
-
-    .info-label {
-        width: 72px;
-    }
-
-    .info-value {
-        font-size: 16px;
-    }
-
-    .info-value.small {
-        font-size: 11px;
-    }
+    .passport-cover { transform: rotate(-3deg); }
+    .passport-wrapper:hover .passport-cover { transform: rotate(-1deg) translateY(-5px); }
+    .hero-grid { gap: 6%; }
+    
+    .photo-container { width: 125px; height: 170px; }
+    .info-label { width: 72px; }
+    .info-value { font-size: 16px; }
+    .info-value.small { font-size: 11px; }
+    
+    .quote-grid { grid-template-columns: 260px 1fr; gap: 50px; }
 }
 
-
 /* ========================================
-   ТЕЛЕФОНЫ
+   АДАПТИВНОСТЬ (ТЕЛЕФОНЫ)
 ======================================== */
-
 @media (max-width: 760px) {
-
-    .wrap {
-        width: calc(100% - 36px);
+    .wrap { width: calc(100% - 36px); }
+    
+    .topbar { min-height: 58px; padding-inline: 18px; }
+    .topbar-label { display: none; }
+    .brand { width: 28px; height: 28px; }
+    
+    .hero { min-height: auto; padding-top: 30px; }
+    .kicker { margin-bottom: 25px; font-size: 8px; letter-spacing: .07em; }
+    .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 42px; }
+    
+    .passport-wrapper { max-width: 540px; margin-inline: auto; }
+    .passport-cover { min-height: 390px; border-width: 12px; border-radius: 12px; transform: none; }
+    .passport-wrapper:hover .passport-cover { transform: translateY(-3px); }
+    
+    .passport-cover .doc-spine { width: 17px; }
+    .passport-top { margin-left: 17px; padding: 14px 15px 9px 20px; }
+    .passport-top h2 { font-size: 19px; letter-spacing: 3px; }
+    .passport-top .type { font-size: 8px; }
+    
+    .passport-content { gap: 17px; margin-left: 17px; padding: 20px 15px 135px; }
+    .photo-container { width: 115px; height: 155px; }
+    .info-container { gap: 8px; }
+    .info-label { width: 70px; font-size: 8px; }
+    .info-value { font-size: 16px; }
+    .info-value.small { font-size: 11px; }
+    
+    .passport-stamp.mvd { left: 15px; bottom: 45px; width: 95px; height: 95px; }
+    .passport-stamp.military { right: 15px; bottom: 45px; width: 105px; height: 105px; }
+    .passport-stamp .stamp-text { font-size: 7px; }
+    .passport-stamp .stamp-center { font-size: 20px; }
+    .passport-stamp .stamp-bottom { font-size: 5px; }
+    
+    .passport-mrz { left: 17px; padding: 10px 12px; font-size: 8px; letter-spacing: .6px; }
+    
+    .hero-copy { max-width: none; }
+    .socials { margin-top: 25px; }
+    .social-links { gap: 7px; }
+    .social-links a { padding: 9px 10px; font-size: 9px; }
+    .hero-copy h1 { font-size: 68px; }
+    .hero-bottom { margin-top: 40px; font-size: 8px; }
+    
+    .section { padding-top: 85px; }
+    .section-head { align-items: flex-start; gap: 15px; }
+    .section-head > p { max-width: 145px; font-size: 11px; }
+    .stamp { width: 70px; height: 70px; font-size: 8px; }
+    
+    .note { padding: 20px; }
+    .note-body { padding: 25px 2%; }
+    .note-body h3 { font-size: 21px; }
+    .note-body p { font-size: 13px; }
+    
+    .student-grid, .works-grid { grid-template-columns: minmax(0, 1fr); }
+    .student-grid { gap: 25px; }
+    .student { transform: none !important; }
+    .student-cover { min-height: auto; padding-bottom: 80px; }
+    .student-details h3 { font-size: 15px; }
+    
+    .quote { margin-top: 85px; padding: 65px 0; }
+    .quote-grid { grid-template-columns: 1fr; gap: 40px; }
+    .quote-image { max-width: 280px; margin: 0 auto; transform: rotate(0); }
+    .quote-mark { font-size: 80px; margin-bottom: -10px; }
+    .quote blockquote { font-size: 26px; }
+    .quote-author-wrap { flex-direction: column; align-items: flex-start; gap: 15px; }
+    
+    .work-image { height: 220px; }
+    
+    /* Аккуратный подвал в колонку */
+    .footer { margin-top: 80px; }
+    .footer .wrap { 
+        flex-direction: column; 
+        align-items: center; 
+        text-align: center; 
+        gap: 20px; 
     }
-
-    .topbar {
-        min-height: 58px;
-        padding-inline: 18px;
-    }
-
-    .topbar-label {
-        display: none;
-    }
-
-    .hero {
-        min-height: auto;
-        padding-top: 30px;
-    }
-
-    .kicker {
-        margin-bottom: 25px;
-        font-size: 8px;
-        letter-spacing: .07em;
-    }
-
-    .hero-grid {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 42px;
-    }
-
-    .passport-wrapper {
-        max-width: 540px;
-        margin-inline: auto;
-    }
-
-    .passport-cover {
-        min-height: 390px;
-        border-width: 12px;
-        border-radius: 12px;
-        transform: none;
-    }
-
-    .passport-wrapper:hover .passport-cover {
-        transform: translateY(-3px);
-    }
-
-    .passport-spine {
-        width: 17px;
-    }
-
-    .passport-top {
-        margin-left: 17px;
-        padding: 14px 15px 9px 20px;
-    }
-
-    .passport-top h2 {
-        font-size: 19px;
-        letter-spacing: 3px;
-    }
-
-    .passport-top .type {
-        font-size: 8px;
-    }
-
-    .passport-content {
-        gap: 17px;
-        margin-left: 17px;
-        padding: 20px 15px 135px;
-    }
-
-    .photo-container {
-        width: 115px;
-        height: 155px;
-    }
-
-    .info-container {
-        gap: 8px;
-    }
-
-    .info-label {
-        width: 70px;
-        font-size: 8px;
-    }
-
-    .info-value {
-        font-size: 16px;
-    }
-
-    .info-value.small {
-        font-size: 11px;
-    }
-
-    .passport-stamp.mvd {
-        left: 15px;
-        bottom: 45px;
-        width: 95px;
-        height: 95px;
-    }
-
-    .passport-stamp.military {
-        right: 15px;
-        bottom: 45px;
-        width: 105px;
-        height: 105px;
-    }
-
-    .passport-stamp .stamp-text {
-        font-size: 7px;
-    }
-
-    .passport-stamp .stamp-center {
-        font-size: 20px;
-    }
-
-    .passport-stamp .stamp-bottom {
-        font-size: 5px;
-    }
-
-    .passport-mrz {
-        left: 17px;
-        padding: 10px 12px;
-        font-size: 8px;
-        letter-spacing: .6px;
-    }
-
-    .hero-copy {
-        max-width: none;
-    }
-
-    .socials {
-        margin-top: 25px;
-    }
-
-    .social-links {
-        gap: 7px;
-    }
-
-    .social-links a {
-        padding: 9px 10px;
-        font-size: 9px;
-    }
-
-    .hero-copy h1 {
-        font-size: 68px;
-    }
-
-    .hero-bottom {
-        margin-top: 40px;
-        font-size: 8px;
-    }
-
-    .section {
-        padding-top: 85px;
-    }
-
-    .section-head {
-        align-items: flex-start;
-        gap: 15px;
-    }
-
-    .section-head > p {
-        max-width: 145px;
-        font-size: 11px;
-    }
-
-    .stamp {
-        width: 70px;
-        height: 70px;
-        font-size: 8px;
-    }
-
-    .note {
-        padding: 20px;
-    }
-
-    .note-body {
-        padding: 25px 2%;
-    }
-
-    .note-body h3 {
-        font-size: 21px;
-    }
-
-    .note-body p {
-        font-size: 13px;
-    }
-
-    .student-grid,
-    .works-grid {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .student-grid {
-        gap: 25px;
-    }
-
-    .student {
-        transform: none !important;
-    }
-
-    .student-cover {
-        min-height: 365px;
-    }
-
-    .student-details h3 {
-        font-size: 13px;
-    }
-
-    .quote {
-        margin-top: 85px;
-        padding: 65px 0;
-    }
-
-    .quote blockquote {
-        font-size: 30px;
-    }
-
-    .work-image {
-        height: 220px;
-    }
-
-    .footer {
-        margin-top: 80px;
-    }
-
-    .footer .wrap {
-        font-size: 8px;
+    .footer-left {
+        flex-direction: column;
+        justify-content: center;
+        width: 100%;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 20px;
     }
 }
-
 
 /* ========================================
-   МАЛЕНЬКИЕ ТЕЛЕФОНЫ
+   АДАПТИВНОСТЬ (МАЛЕНЬКИЕ ТЕЛЕФОНЫ)
 ======================================== */
-
 @media (max-width: 420px) {
-
-    .wrap {
-        width: calc(100% - 28px);
-    }
-
-    .hero-copy h1 {
-        font-size: 58px;
-    }
-
-    .section-head h2 {
-        font-size: 36px;
-    }
-
-    .passport-cover {
-        min-height: 350px;
-        border-width: 9px;
-    }
-
-    .passport-top {
-        padding: 12px 10px 8px 15px;
-    }
-
-    .passport-top h2 {
-        font-size: 16px;
-        letter-spacing: 2px;
-    }
-
-    .passport-top .type {
-        font-size: 7px;
-    }
-
-    .passport-content {
-        gap: 9px;
-        padding: 17px 9px 120px;
-    }
-
-    .photo-container {
-        width: 90px;
-        height: 125px;
-    }
-
-    .info-container {
-        gap: 7px;
-    }
-
-    .info-label {
-        width: 57px;
-        font-size: 7px;
-    }
-
-    .info-row {
-        gap: 4px;
-        padding-bottom: 4px;
-    }
-
-    .info-value {
-        font-size: 14px;
-    }
-
-    .info-value.small {
-        font-size: 9px;
-    }
-
-    .passport-stamp.mvd {
-        left: 5px;
-        bottom: 42px;
-        width: 78px;
-        height: 78px;
-    }
-
-    .passport-stamp.military {
-        right: 5px;
-        bottom: 42px;
-        width: 86px;
-        height: 86px;
-    }
-
-    .passport-stamp .stamp-text {
-        font-size: 6px;
-    }
-
-    .passport-stamp .stamp-center {
-        font-size: 17px;
-    }
-
-    .passport-mrz {
-        padding: 8px 7px;
-        font-size: 6px;
-        letter-spacing: .2px;
-    }
-
-    .student {
-        padding: 9px;
-    }
-
-    .student-cover {
-        min-height: 400px;
-        padding: 15px 12px 48px 27px;
-    }
-
-    .student-inner {
-        gap: 9px;
-    }
-
-    .student-photo {
-        flex-basis: 78px;
-        width: 78px;
-        height: 108px;
-    }
-
-    .student-details > small {
-        font-size: 6px;
-    }
-
-    .student-details h3 {
-        font-size: 11px;
-    }
-
-    .student-info-row b {
-        font-size: 9px;
-    }
-
-    .student-stamp {
-        right: 12px;
-        bottom: 47px;
-        width: 82px;
-        height: 82px;
-    }
-
-    .student-stamp span {
-        font-size: 7px;
-    }
-
-    .student-stamp b {
-        font-size: 18px;
-    }
-
-    .student-stamp small {
-        font-size: 4px;
-    }
-
-    .footer .wrap {
-        flex-wrap: wrap;
-        font-size: 7px;
-    }
-
-    .note-top,
-    .note-bottom {
-        font-size: 7px;
-    }
+    .wrap { width: calc(100% - 28px); }
+    .hero-copy h1 { font-size: 58px; }
+    .section-head h2 { font-size: 36px; }
+    
+    .passport-cover { min-height: 350px; border-width: 9px; }
+    .passport-top { padding: 12px 10px 8px 15px; }
+    .passport-top h2 { font-size: 16px; letter-spacing: 2px; }
+    .passport-top .type { font-size: 7px; }
+    
+    .passport-content { gap: 9px; padding: 17px 9px 120px; }
+    .photo-container { width: 90px; height: 125px; }
+    .info-container { gap: 7px; }
+    .info-label { width: 57px; font-size: 7px; }
+    .info-row { gap: 4px; padding-bottom: 4px; }
+    .info-value { font-size: 14px; }
+    .info-value.small { font-size: 9px; }
+    
+    .passport-stamp.mvd { left: 5px; bottom: 42px; width: 78px; height: 78px; }
+    .passport-stamp.military { right: 5px; bottom: 42px; width: 86px; height: 86px; }
+    .passport-stamp .stamp-text { font-size: 6px; }
+    .passport-stamp .stamp-center { font-size: 17px; }
+    .passport-mrz { padding: 8px 7px; font-size: 6px; letter-spacing: .2px; }
+    
+    .student { padding: 9px; }
+    .student-cover { padding: 15px 12px 75px 27px; }
+    .student-details > small { font-size: 6px; }
+    .student-details h3 { font-size: 13px; }
+    .student-info-row b { font-size: 10px; }
+    
+    .student-stamp { right: 12px; bottom: 45px; width: 82px; height: 82px; }
+    .student-stamp span { font-size: 7px; }
+    .student-stamp b { font-size: 18px; }
+    .student-stamp small { font-size: 4px; }
+    
+    .footer .wrap { font-size: 8px; }
+    .note-top, .note-bottom { font-size: 7px; }
 }
-
 
 /* ========================================
    ДОСТУПНОСТЬ
 ======================================== */
-
 @media (prefers-reduced-motion: reduce) {
-
-    html {
-        scroll-behavior: auto;
-    }
-
-    * {
-        transition-duration: .01ms !important;
-        animation-duration: .01ms !important;
-    }
+    html { scroll-behavior: auto; }
+    * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
