@@ -6,187 +6,131 @@
     <meta name="theme-color" content="#f4f2ee">
     <meta name="description" content="Портфолио Бисса Глеба — Web Developer">
     <title>Бисс Глеб — Web Developer</title>
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
     <link rel="stylesheet" href="css/styles.css">
 </head>
-
 <body>
 
 <header class="topbar">
-    <a href="#home" class="brand">GB<span>.</span></a>
+    <a href="#home" class="brand" aria-label="На главную">
+        <img src="img/logo.png" alt="Логотип GB">
+    </a>
     <span class="topbar-label">PERSONAL PORTFOLIO / 2026</span>
     <a href="#works" class="top-link">МОИ РАБОТЫ ↗</a>
 </header>
 
 <main>
-
     <section class="hero wrap" id="home">
-
         <div class="kicker">
             <span class="dot"></span>
             ЛИЧНОЕ ДЕЛО № 001 — WEB DEVELOPMENT
         </div>
 
         <div class="hero-grid">
-
             <div class="passport-wrapper">
                 <div class="passport-cover">
-
-                    <div class="passport-spine"></div>
-
+                    <div class="doc-spine"></div>
                     <div class="passport-top">
                         <h2>ПАСПОРТ</h2>
                         <span class="type">PASSPORT / RU</span>
                     </div>
-
                     <div class="passport-content">
-
                         <div class="photo-container">
                             <img src="img/me.jpg" alt="Фотография Глеба">
                         </div>
-
                         <div class="info-container">
-
                             <div class="info-row">
                                 <span class="info-label">Фамилия</span>
                                 <span class="info-value">БИСС</span>
                             </div>
-
                             <div class="info-row">
                                 <span class="info-label">Имя</span>
                                 <span class="info-value">ГЛЕБ</span>
                             </div>
-
                             <div class="info-row">
                                 <span class="info-label">Год рожд.</span>
                                 <span class="info-value small">2006</span>
                             </div>
-
                             <div class="info-row">
                                 <span class="info-label">Статус</span>
                                 <span class="info-value small">Web-разработчик</span>
                             </div>
-
                             <div class="info-row">
                                 <span class="info-label">Служил</span>
                                 <span class="info-value small">2025–2026</span>
                             </div>
-
                         </div>
                     </div>
-
                     <div class="passport-stamp mvd">
                         <span class="stamp-text">МВД РОССИИ</span>
                         <span class="stamp-center">★</span>
                         <span class="stamp-bottom">РОССИЙСКАЯ ФЕДЕРАЦИЯ</span>
                     </div>
-
                     <div class="passport-stamp military">
                         <span class="stamp-text">ВОЕННЫЙ<br>КОМИССАРИАТ</span>
                         <span class="stamp-center">★</span>
                         <span class="stamp-bottom">РОССИЯ</span>
                     </div>
-
                     <div class="passport-mrz">
                         P&lt;RUS&lt;BISS&lt;&lt;GLEB&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;
                     </div>
-
                 </div>
             </div>
 
             <div class="hero-copy">
-
                 <small>ПРИВЕТ, Я</small>
-
-                <h1>Бисс<br><em>Глеб.</em></h1>
-
+                <h1>Бисс<br><em>Глеб</em></h1>
                 <p class="hero-desc">
                     Создаю цифровые продукты, в которых
                     эстетика встречается с функциональностью.
                 </p>
-
                 <div class="meta">
-                    <div>
-                        <span>РОЛЬ</span>
-                        <b>WEB DEVELOPER</b>
-                    </div>
-
-                    <div>
-                        <span>ЛОКАЦИЯ</span>
-                        <b>РОССИЯ</b>
-                    </div>
+                    <div><span>КТО Я?</span><b>WEB DEVELOPER</b></div>
+                    <div><span>ГДЕ Я?</span><b>РОССИЯ, РОСТОВСКАЯ ОБЛ.</b></div>
                 </div>
-
                 <a href="#about" class="jump">УЗНАТЬ ОБО МНЕ ↓</a>
 
-                <!-- СОЦИАЛЬНЫЕ СЕТИ -->
                 <div class="socials" aria-label="Социальные сети">
                     <span class="socials-label">СОЦИАЛЬНЫЕ СЕТИ</span>
-
                     <div class="social-links">
-                        <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
-                            TG <span>↗</span>
-                        </a>
-
-                        <a href="#" target="_blank" rel="noopener noreferrer" aria-label="ВКонтакте">
-                            VK <span>↗</span>
-                        </a>
-
-                        <a href="#" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                            GITHUB <span>↗</span>
-                        </a>
+                        <a href="https://t.me/spicy_sun" target="_blank" rel="noopener noreferrer" aria-label="Telegram">TG <span>↗</span></a>
+                        <a href="https://vk.ru/bissg" target="_blank" rel="noopener noreferrer" aria-label="ВКонтакте">VK <span>↗</span></a>
+                        <a href="https://github.com/7eJloBeK" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GITHUB <span>↗</span></a>
                     </div>
                 </div>
-
             </div>
-
         </div>
 
         <div class="hero-bottom">
             <span>IDENTITY / 01</span>
             <span>SCROLL TO EXPLORE ↓</span>
         </div>
-
     </section>
 
-
     <!-- О СЕБЕ -->
-
     <section class="wrap section" id="about">
-
         <div class="section-head">
             <div>
                 <small>01 / ABOUT</small>
-                <h2>Заметка<br><em>о себе.</em></h2>
+                <h2>Заметка<br><em>о себе</em></h2>
             </div>
-
             <span class="stamp">PERSONAL<br>NOTE</span>
         </div>
 
         <article class="note">
-
             <div class="note-top">
                 <span>ЗАПИСЬ № 001</span>
                 <span>ОТКРЫТО ДЛЯ ВСЕХ</span>
             </div>
-
             <div class="note-body">
-
                 <h3>Я — Глеб, web-разработчик.</h3>
-
                 <p>
-                    Мне интересно создавать современные сайты
-                    и цифровые решения: от первых набросков
-                    интерфейса до реализации и запуска готового
-                    продукта. Люблю продумывать детали, изучать
-                    новые технологии и превращать идеи
-                    в работающие проекты.
+                    Мне интересно создавать современные сайты и цифровые решения: от первых набросков
+                    интерфейса до реализации и запуска готового продукта. Люблю продумывать детали, 
+                    изучать новые технологии и превращать идеи в работающие проекты.
                 </p>
-
                 <div class="skills">
                     <span>FRONT-END</span>
                     <span>BACK-END</span>
@@ -194,278 +138,186 @@
                     <span>UI / UX</span>
                     <span>WEB DESIGN</span>
                 </div>
-
             </div>
-
             <div class="note-bottom">
                 <span>G. BISS</span>
                 <span>— END OF NOTE —</span>
             </div>
-
         </article>
-
     </section>
 
-
     <!-- ОБРАЗОВАНИЕ -->
-
     <section class="wrap section" id="education">
-
         <div class="section-head">
             <div>
                 <small>02 / EDUCATION</small>
-                <h2>Образование<span>.</span></h2>
+                <h2>Образование</h2>
             </div>
-
-            <p>
-                Два этапа обучения, которые формируют
-                мою профессиональную основу.
-            </p>
+            <p>Два этапа обучения, которые формируют мою профессиональную основу.</p>
         </div>
 
         <div class="student-grid">
-
-            <!-- СТУДЕНЧЕСКИЙ БИЛЕТ СПО -->
-
+            <!-- СПО -->
             <article class="student student-document red">
-
                 <div class="student-cover">
-
-                    <div class="student-spine"></div>
-
+                    <div class="doc-spine"></div>
                     <div class="student-top">
                         <span>СТУДЕНЧЕСКИЙ БИЛЕТ</span>
                         <span>№ 01</span>
                     </div>
-
                     <div class="student-heading">
                         <span class="student-symbol">✳</span>
                         <span>РОССИЙСКАЯ ФЕДЕРАЦИЯ</span>
                     </div>
-
                     <div class="student-inner">
-
-                        <div class="student-photo">
-                            <img src="img/me.jpg" alt="Фото студента">
-                        </div>
-
                         <div class="student-details">
-
                             <small>СРЕДНЕЕ ПРОФЕССИОНАЛЬНОЕ ОБРАЗОВАНИЕ</small>
-
-                            <h3>
-                                Батайский техникум информационных
-                                технологий и радиоэлектроники
-                                «Донинтех»
-                            </h3>
-
+                            <h3>Батайский техникум информационных технологий и радиоэлектроники «Донинтех»</h3>
                             <div class="student-info-row">
                                 <span>Специальность</span>
                                 <b>Информационные системы и программирование</b>
                             </div>
-
                             <div class="student-info-row">
                                 <span>Период обучения</span>
                                 <b>2021 — 2025 гг.</b>
                             </div>
-
                             <div class="student-info-row">
                                 <span>Статус</span>
                                 <b>Обучение завершено</b>
                             </div>
-
                         </div>
-
                     </div>
-
                     <div class="student-stamp spo-stamp">
                         <span>ДОНИНТЕХ</span>
                         <b>★</b>
                         <small>СПО • БАТАЙСК</small>
                     </div>
-
                     <div class="student-code">DONINTECH / 2021—2025</div>
-
-                    <div class="student-mrz">
-                        RU • BISS GLEB • SPO • 2025
-                    </div>
-
+                    <div class="student-mrz">RU • BISS GLEB • SPO • 2025</div>
                 </div>
-
             </article>
 
-
-            <!-- СТУДЕНЧЕСКИЙ БИЛЕТ ВУЗ -->
-
+            <!-- ВУЗ -->
             <article class="student student-document blue">
-
                 <div class="student-cover">
-
-                    <div class="student-spine"></div>
-
+                    <div class="doc-spine"></div>
                     <div class="student-top">
                         <span>СТУДЕНЧЕСКИЙ БИЛЕТ</span>
                         <span>№ 02</span>
                     </div>
-
                     <div class="student-heading">
                         <span class="student-symbol">✳</span>
                         <span>РОССИЙСКАЯ ФЕДЕРАЦИЯ</span>
                     </div>
-
                     <div class="student-inner">
-
-                        <div class="student-photo">
-                            <img src="img/me.jpg" alt="Фото студента">
-                        </div>
-
                         <div class="student-details">
-
                             <small>ВЫСШЕЕ ОБРАЗОВАНИЕ</small>
-
-                            <h3>
-                                Ростовский государственный
-                                экономический университет
-                                (РИНХ)
-                            </h3>
-
+                            <h3>Ростовский государственный экономический университет (РИНХ)</h3>
                             <div class="student-info-row">
                                 <span>Направление</span>
                                 <b>Прикладная информатика</b>
                             </div>
-
                             <div class="student-info-row">
                                 <span>Период обучения</span>
                                 <b>С 2025 года</b>
                             </div>
-
                             <div class="student-info-row">
                                 <span>Статус</span>
                                 <b>Обучаюсь</b>
                             </div>
-
                         </div>
-
                     </div>
-
                     <div class="student-stamp vuz-stamp">
                         <span>РГЭУ (РИНХ)</span>
                         <b>★</b>
                         <small>ВУЗ • РОСТОВ-НА-ДОНУ</small>
                     </div>
-
                     <div class="student-code">RSUE / 2025—...</div>
-
-                    <div class="student-mrz">
-                        RU • BISS GLEB • UNIVERSITY • 2025
-                    </div>
-
+                    <div class="student-mrz">RU • BISS GLEB • UNIVERSITY • 2025</div>
                 </div>
-
             </article>
-
         </div>
-
     </section>
-
 
     <!-- ЦИТАТА -->
-
     <section class="quote">
-
         <div class="wrap quote-inner">
-
             <small>03 / INSPIRATION</small>
-
-            <div class="quote-mark">“</div>
-
-            <blockquote>
-                Не зная точный путь,<br>
-                не зная тех преград<br>
-                Мы вышли на старт<br>
-                и ни шагу назад
-            </blockquote>
-
-            <p class="quote-author">НЕБО ПОМОЖЕТ НАМ</p>
-
+            <div class="quote-grid">
+                <div class="quote-image">
+                    <img src="img/max-korzh.jpg" alt="Макс Корж">
+                    <div class="quote-image-caption">MAX KORZH</div>
+                </div>
+                <div class="quote-content">
+                    <div class="quote-mark">“</div>
+                    <blockquote>
+                        Не зная точный путь,<br>
+                        не зная тех преград<br>
+                        Мы вышли на старт<br>
+                        и ни шагу назад
+                    </blockquote>
+                    <div class="quote-author-wrap">
+                        <span class="quote-author">НЕБО ПОМОЖЕТ НАМ</span>
+                        <span class="quote-signature">Макс Корж</span>
+                    </div>
+                </div>
+            </div>
         </div>
-
     </section>
 
-
     <!-- РАБОТЫ -->
-
     <section class="wrap section" id="works">
-
         <div class="section-head">
             <div>
                 <small>04 / SELECTED WORKS</small>
-                <h2>Мои работы<span>.</span></h2>
+                <h2>Мои работы</h2>
             </div>
-
-            <p>
-                Подборка моих цифровых проектов.
-                Здесь будут появляться новые работы.
-            </p>
+            <p>Подборка моих цифровых проектов. Здесь будут появляться новые работы.</p>
         </div>
 
         <div class="works-grid">
-
             <article class="work">
-
                 <div class="work-image">
                     <img src="img/project-1.jpg" alt="Первый проект">
                     <span>PROJECT 001</span>
                 </div>
-
                 <div class="work-info">
                     <div>
                         <small>WEB / 2026</small>
-                        <h3>Название проекта</h3>
-                        <p>
-                            Краткое описание сайта и его основных возможностей.
-                        </p>
+                        <h3>EVEREST RESORT</h3>
+                        <p>Курортный сайт.</p>
                     </div>
-
-                    <a href="#" aria-label="Открыть первый проект">↗</a>
+                    <a href="https://7ejlobek.github.io/EverestResort/index.html" aria-label="Открыть первый проект">↗</a>
                 </div>
-
             </article>
-
             <article class="work">
-
                 <div class="work-image">
                     <img src="img/project-2.jpg" alt="Второй проект">
                     <span>PROJECT 002</span>
                 </div>
-
                 <div class="work-info">
                     <div>
                         <small>WEB / 2026</small>
                         <h3>Название проекта</h3>
-                        <p>
-                            Краткое описание сайта и его основных возможностей.
-                        </p>
+                        <p>Краткое описание сайта и его основных возможностей.</p>
                     </div>
-
                     <a href="#" aria-label="Открыть второй проект">↗</a>
                 </div>
-
             </article>
-
         </div>
-
     </section>
-
 </main>
 
-
 <!-- ПОДВАЛ -->
-
 <footer class="footer">
     <div class="wrap">
-        <span>БИСС ГЛЕБ / PORTFOLIO</span>
-        <a href="#home">НАВЕРХ ↑</a>
+        <div class="footer-left">
+            <a href="#home" class="footer-brand" aria-label="На главную">
+                <img src="img/logo.png" alt="Логотип GB">
+            </a>
+            <span>БИСС ГЛЕБ / PORTFOLIO</span>
+        </div>
+        <a href="#home" class="footer-up">НАВЕРХ ↑</a>
         <span>© 2026</span>
     </div>
 </footer>
