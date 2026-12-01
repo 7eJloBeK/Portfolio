@@ -29,8 +29,8 @@
         </div>
 
         <div class="hero-grid">
-            <div class="passport-wrapper">
-                <div class="passport-cover">
+            <div class="passport-wrapper" id="passport" role="button" tabindex="0" aria-label="Перевернуть паспорт" aria-pressed="false">
+                <div class="passport-cover passport-front">
                     <div class="doc-spine"></div>
                     <div class="passport-top">
                         <h2>ПАСПОРТ</h2>
@@ -57,26 +57,29 @@
                                 <span class="info-label">Статус</span>
                                 <span class="info-value small">Web-разработчик</span>
                             </div>
-                            <div class="info-row">
-                                <span class="info-label">Служил</span>
-                                <span class="info-value small">2025–2026</span>
-                            </div>
                         </div>
-                    </div>
-                    <div class="passport-stamp mvd">
-                        <span class="stamp-text">МВД РОССИИ</span>
-                        <span class="stamp-center">★</span>
-                        <span class="stamp-bottom">РОССИЙСКАЯ ФЕДЕРАЦИЯ</span>
-                    </div>
-                    <div class="passport-stamp military">
-                        <span class="stamp-text">ВОЕННЫЙ<br>КОМИССАРИАТ</span>
-                        <span class="stamp-center">★</span>
-                        <span class="stamp-bottom">РОССИЯ</span>
                     </div>
                     <div class="passport-mrz">
                         P&lt;RUS&lt;BISS&lt;&lt;GLEB&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;
                     </div>
                 </div>
+                <div class="passport-cover passport-back" aria-hidden="true">
+                    <div class="doc-spine"></div>
+                    <div class="back-page-top"><span>PERSONAL FILE / GB-001</span><span>2026</span></div>
+                    <div class="back-page-content">
+                        <div class="back-emblem">GB</div>
+                        <p class="back-overline">ПРОФЕССИОНАЛЬНЫЙ СТАТУС</p>
+                        <h2>ГОТОВ<br><em>К РАБОТЕ</em></h2>
+                        <div class="rect-stamp">
+                            <span>ПОДТВЕРЖДЕНО</span>
+                            <strong>ГОТОВ К РАБОТЕ</strong>
+                            <span>ОТКРЫТ К НОВЫМ ПРОЕКТАМ • 2026</span>
+                        </div>
+                        <p class="back-description">Открыт к интересным задачам, командной работе и созданию цифровых продуктов. Готов учиться, развиваться и доводить идеи до результата.</p>
+                    </div>
+                    <div class="back-page-bottom"><span>G. BISS</span><span>— Нажмите, чтобы перевернуть —</span></div>
+                </div>
+                <span class="passport-hint">НАЖМИ, ЧТОБЫ ПЕРЕВЕРНУТЬ ↻</span>
             </div>
 
             <div class="hero-copy">
@@ -100,12 +103,23 @@
                         <a href="https://github.com/7eJloBeK" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GITHUB <span>↗</span></a>
                     </div>
                 </div>
+
+                <div class="contact-details" aria-label="Контактная информация">
+                    <div class="contact-item">
+                        <span class="contact-label">НОМЕР ТЕЛЕФОНА</span>
+                        <a href="tel:89044703784">89044703784</a>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-label">ЭЛЕКТРОННАЯ ПОЧТА</span>
+                        <a href="mailto:bissgleb@mail.ru">bissgleb@mail.ru</a>
+                    </div>
+                </div>
             </div>
         </div>
 
         <div class="hero-bottom">
-            <span>IDENTITY / 01</span>
-            <span>SCROLL TO EXPLORE ↓</span>
+            <span>Люблю котиков</span>
+            <span>Листай вниз, чтобы увидеть всё ↓</span>
         </div>
     </section>
 
@@ -113,7 +127,7 @@
     <section class="wrap section" id="about">
         <div class="section-head">
             <div>
-                <small>01 / ABOUT</small>
+                
                 <h2>Заметка<br><em>о себе</em></h2>
             </div>
             <span class="stamp">PERSONAL<br>NOTE</span>
@@ -150,7 +164,7 @@
     <section class="wrap section" id="education">
         <div class="section-head">
             <div>
-                <small>02 / EDUCATION</small>
+                
                 <h2>Образование</h2>
             </div>
             <p>Два этапа обучения, которые формируют мою профессиональную основу.</p>
@@ -242,7 +256,7 @@
     <!-- ЦИТАТА -->
     <section class="quote">
         <div class="wrap quote-inner">
-            <small>03 / INSPIRATION</small>
+            
             <div class="quote-grid">
                 <div class="quote-image">
                     <img src="img/max-korzh.jpg" alt="Макс Корж">
@@ -269,7 +283,7 @@
     <section class="wrap section" id="works">
         <div class="section-head">
             <div>
-                <small>04 / SELECTED WORKS</small>
+                
                 <h2>Мои работы</h2>
             </div>
             <p>Подборка моих цифровых проектов. Здесь будут появляться новые работы.</p>
@@ -322,5 +336,6 @@
     </div>
 </footer>
 
+    <script src="js/main.js"></script>
 </body>
 </html>
